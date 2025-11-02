@@ -1,42 +1,32 @@
-# Basic React App (Vite)
+# Pharma Guard App
 
-Minimal Vite + React starter.
+Project scaffold (React + Express + MongoDB).
 
-Run locally (PowerShell):
+Structure:
+
+- `package.json`, `index.html`, `src/` — React client (Vite) at repo root.
+- `server/` — Node/Express backend (auth, API) — keep server code here.
+
+How to run locally (PowerShell):
 
 ```powershell
-cd "c:\Users\eniya\OneDrive\Desktop\web_dev"
+# install client deps
+cd "C:\Users\eniya\OneDrive\Desktop\web_dev"
+npm install
+npm run dev
+
+# open another terminal to start backend
+cd "C:\Users\eniya\OneDrive\Desktop\web_dev\server"
 npm install
 npm run dev
 ```
 
-Open the URL printed by Vite (usually http://localhost:5173).
+MongoDB Compass:
+- Use `server/.env.example` as a template to set `MONGO_URI`.
+- Connect Compass to the same `MONGO_URI` and you will see the DB created when you register a user.
 
-## Backend (auth) — server/
+Git push:
+- Repo already contains a `.git` directory. Commit and push as usual. If you need, I can run the commit and push for you (you may need to provide credentials or configure SSH key).
 
-I added a small Express + Mongoose backend in the `server/` folder that exposes authentication endpoints.
-
-Quick setup:
-
-1. Copy `server/.env.example` to `server/.env` and set `MONGO_URI` (for example `mongodb://127.0.0.1:27017/basic-react-app`) and a `JWT_SECRET`.
-2. Start a MongoDB server (locally or Atlas) and connect to it using MongoDB Compass with the same `MONGO_URI`.
-3. From PowerShell run:
-
-```powershell
-cd "c:\Users\eniya\OneDrive\Desktop\web_dev\server"
-npm install
-npm run dev
-```
-
-The backend runs on port 5000 by default and provides:
-- POST `/api/auth/register` — body: { username, email, password }
-- POST `/api/auth/login` — body: { email, password }
-
-The frontend is configured to call `http://localhost:5000/api` for API requests (see `src/api.js`). If you run the server on a different host/port, update `src/api.js`.
-
-Using MongoDB Compass
-- Open MongoDB Compass and paste the `MONGO_URI` (from `.env`). Connect and you should see the `basic-react-app` database created after the first register request.
-
-Notes:
-- If you don't have MongoDB locally, you can use MongoDB Atlas and supply its connection string in `server/.env`.
-- There are some audit warnings from npm about transitive/deprecated packages; these are commonly seen in many Node projects. Run `npm audit` and `npm audit fix` if you want to address them.
+Next steps:
+- Tell me which pages and styles you want and I'll add them under `src/pages/` and wire routing.
